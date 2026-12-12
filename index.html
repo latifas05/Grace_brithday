@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPPY BIRTHDAY, 슈의 (GRACE) · Blue Weekend Edition ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serifEn: ['"Cormorant Garamond"', 'serif'],
+            serifKr: ['"Gowun Batang"', 'serif'],
+            sansKr: ['"Noto Sans KR"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#080C1A',
+            velvet: '#111833',
+            twilight: '#1A244D',
+            stageRose: '#E06D97',
+            neonPink: '#FF85B3',
+            champagne: '#F4D8A8',
+            silverMist: '#CBD5E1',
+            mutedBlue: '#8A99C2',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --midnight: #080C1A;
+      --velvet: #111833;
+      --stage-rose: #E06D97;
+      --champagne: #F4D8A8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--midnight);
+      color: #F1F5F9;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(224, 109, 151, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(56, 82, 168, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 78%, rgba(244, 216, 168, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #070B17 0%, #0E152E 52%, #090D1D 100%);
+    }
+
+    /* Subtle analog film grain texture */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    /* Velvet & glass card style */
+    .velvet-card {
+      background: linear-gradient(145deg, rgba(22, 31, 64, 0.78), rgba(11, 16, 36, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 216, 168, 0.16);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Start Screen Transition */
+    #start-overlay {
+      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1s;
+    }
+    #start-overlay.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Spinning Vinyl Record */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 9s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-grooves {
+      background:
+        radial-gradient(circle at center, #E06D97 0%, #E06D97 16%, #F4D8A8 16.5%, #F4D8A8 18%, #11131D 18.5%, #11131D 24%, #1B1F30 24.5%, #11131D 25%, #11131D 34%, #1E2336 34.5%, #11131D 35%, #11131D 46%, #1B1F30 46.5%, #11131D 47%, #0B0D14 70%);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(224, 109, 151, 0.22),
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Holographic VIP Backstage Pass Glow */
+    .vip-shimmer {
+      background: linear-gradient(125deg, rgba(224,109,151,0.18), rgba(244,216,168,0.14), rgba(99,132,255,0.18));
+      border: 1px solid rgba(244, 216, 168, 0.35);
+      box-shadow: 0 0 40px rgba(224, 109, 151, 0.2);
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-1.5deg); opacity: 0.96; }
+      33% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      66% { transform: translateX(-50%) scale(0.94, 1.07) rotate(-1deg); opacity: 0.9; }
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #FFFBEB 15%, #FDE047 55%, #E06D97 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #FDE047, 0 0 32px rgba(224, 109, 151, 0.75);
+      animation: flicker 1.5s infinite ease-in-out;
+      transform-origin: bottom center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1) translateY(-10px);
+      animation: none;
+    }
+
+    /* 35mm Film Strip Holes */
+    .film-holes {
+      background-image: radial-gradient(circle, #080C1A 42%, transparent 45%);
+      background-size: 18px 18px;
+      background-position: center;
+    }
+
+    /* Perforated Concert Ticket */
+    .ticket-card {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s;
+    }
+    .ticket-card:hover {
+      transform: translateY(-3px);
+    }
+    .ticket-card.redeemed {
+      border-color: rgba(224, 109, 151, 0.65);
+      background: linear-gradient(135deg, rgba(224, 109, 151, 0.16), rgba(17, 24, 51, 0.92));
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="film-grain antialiased selection:bg-stageRose/40 selection:text-white">
+
+  <!-- Ambient Stage Lights & Stardust Canvas -->
+  <canvas id="stage-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- Floating Mini Vinyl Audio Player (Bottom Right) -->
+  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2">
+    <button id="music-toggle" type="button" aria-label="Toggle dreamy synth music" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-velvet/90 backdrop-blur-md border border-champagne/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-champagne hover:border-stageRose transition-all duration-300">
+      <span id="mini-disc" class="inline-block w-4 h-4 rounded-full bg-gradient-to-tr from-stageRose to-champagne vinyl-spin vinyl-paused"></span>
+      <span id="music-label" class="font-mono text-xs tracking-wide">PLAY B-DAY SYNTH</span>
+    </button>
+  </div>
+
+  <!-- Sender-Only Clean Export Bar (Bottom Left - Removed automatically when downloaded) -->
+  <div id="sender-export-bar" data-sender-only class="fixed bottom-5 left-5 z-50">
+    <button id="export-clean-html-btn" type="button" onclick="exportCleanGiftHtml()" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-stageRose text-midnight text-xs sm:text-sm font-bold shadow-[0_10px_25px_rgba(224,109,151,0.45)] hover:bg-neonPink transition-all duration-300 active:scale-95">
+      <span>💾</span>
+      <span>슈의에게 보낼 완성본 저장 (Download index.html)</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-velvet/95 text-champagne border border-stageRose/40 text-xs sm:text-sm shadow-2xl backdrop-blur-md pointer-events-none transition-all duration-300 text-center max-w-[90vw] opacity-0 translate-y-[-10px]">
+    ✨ 메시지
+  </div>
+
+  <!-- =========================================================
+       1. VIP BACKSTAGE PASS & VINYL ENTRANCE CURTAIN
+  ========================================================== -->
+  <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#060914] via-[#0D142C] to-[#131B3A]">
+    <!-- Glowing stage spotlight behind card -->
+    <div class="absolute w-72 h-72 rounded-full bg-stageRose/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-[355px] vip-shimmer rounded-3xl p-7 text-center backdrop-blur-xl space-y-5">
+      <div class="flex items-center justify-between text-[10px] font-mono tracking-widest text-champagne/80 uppercase border-b border-champagne/20 pb-3">
+        <span>ALL ACCESS · VIP PASS</span>
+        <span>NO. 1213-GRACE</span>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <p class="font-serifEn italic text-base text-stageRose">Special Midnight Edition</p>
+        <h1 class="font-serifEn text-3xl sm:text-4xl font-bold tracking-wide text-white">
+          FOR 슈의 · GRACE
+        </h1>
+        <p class="text-xs text-silverMist/80 leading-relaxed pt-1">
+          자정이 조금 지났지만, 너의 생일 밤은 아직 끝나지 않았어.<br />
+          너만을 위한 작은 사운드트랙을 준비했어 🎸✨
+        </p>
+      </div>
+
+      <!-- Spinning Vinyl Trigger Button -->
+      <div class="pt-2 pb-1 flex flex-col items-center">
+        <button id="enter-btn" type="button" class="group relative w-28 h-28 rounded-full vinyl-grooves vinyl-spin flex items-center justify-center cursor-pointer focus:outline-none hover:scale-105 transition-transform duration-300">
+          <div class="w-9 h-9 rounded-full bg-midnight border border-champagne/60 flex items-center justify-center text-champagne text-xs font-bold pl-0.5">
+            ▶
+          </div>
+        </button>
+        <span class="mt-4 font-mono text-[11px] tracking-wider text-champagne animate-pulse">
+          TAP VINYL TO PLAY · 터치해서 입장하기
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN INDIE-DREAM EXPERIENCE
+  ========================================================== -->
+  <main class="max-w-2xl mx-auto px-5 sm:px-8 pt-10 pb-28 space-y-16 sm:space-y-24">
+
+    <!-- HERO SECTION — ALBUM COVER EDITORIAL -->
+    <header class="text-center space-y-5 pt-4 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet/80 border border-stageRose/35 text-xs font-mono tracking-wider text-champagne">
+        <span>SIDE A</span>
+        <span class="text-stageRose">•</span>
+        <span>BLUE WEEKEND SPECIAL</span>
+      </div>
+
+      <h1 class="font-serifEn text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+        HAPPY BIRTHDAY,<br />
+        <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-champagne via-neonPink to-stageRose">
+          슈의 (Grace)
+        </span>
+      </h1>
+
+      <p class="font-serifKr text-sm sm:text-base text-silverMist max-w-md mx-auto leading-relaxed">
+        자정이 지나도 괜찮아, 우리의 밤은 이제 시작이니까.<br />
+        네가 좋아하는 노래처럼 몽환적이고 찬란한 한 해가 되길 🌙✨
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-1 font-mono text-[11px]">
+        <span class="px-3 py-1 rounded-full bg-stageRose/15 border border-stageRose/35 text-neonPink">
+          #Don't_Delete_The_Memories
+        </span>
+        <span class="px-3 py-1 rounded-full bg-champagne/10 border border-champagne/30 text-champagne">
+          #슈의_생일축하해
+        </span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         2. INTERACTIVE VINYL EP TRACKLIST ("GRACE'S B-DAY EP")
+    ========================================================== -->
+    <section class="reveal">
+      <div class="velvet-card rounded-3xl p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-stageRose">Limited Edition Vinyl · 33⅓ RPM</span>
+            <h2 class="font-serifEn text-2xl sm:text-3xl font-bold text-white mt-0.5">
+              Grace’s Birthday Soundtrack
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-mutedBlue">트랙을 눌러 메시지 듣기</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <!-- Vinyl Visual -->
+          <div class="sm:col-span-5 flex flex-col items-center justify-center">
+            <div id="ep-vinyl" class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full vinyl-grooves vinyl-spin flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-stageRose to-[#9B3B62] border-2 border-champagne/70 flex flex-col items-center justify-center text-center p-1">
+                <span class="font-serifEn italic text-[10px] font-bold text-white leading-none">Grace</span>
+                <span class="font-mono text-[7px] text-champagne mt-0.5">SIDE A</span>
+              </div>
+              <!-- Center spindle hole -->
+              <div class="absolute w-2.5 h-2.5 rounded-full bg-midnight border border-white/30"></div>
+            </div>
+          </div>
+
+          <!-- Interactive 4-Track List -->
+          <div class="sm:col-span-7 space-y-2.5">
+            <button type="button" onclick="selectTrack(0)" class="track-btn active w-full text-left p-3.5 rounded-2xl border border-stageRose/60 bg-stageRose/15 transition-all flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] text-neonPink">TRACK 01 · 03:42</div>
+                <div class="font-serifEn italic text-base sm:text-lg font-bold text-white">Don't Delete the Memories</div>
+                <div class="text-xs text-silverMist/80">우리가 함께 웃고 떠든 모든 순간들</div>
+              </div>
+              <span class="text-stageRose text-sm">♫</span>
+            </button>
+
+            <button type="button" onclick="selectTrack(1)" class="track-btn w-full text-left p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] text-mutedBlue">TRACK 02 · 04:15</div>
+                <div class="font-serifEn italic text-base sm:text-lg font-bold text-white">Blue Weekend After Midnight</div>
+                <div class="text-xs text-silverMist/80">12시가 지나도 멈추지 않는 우리의 밤</div>
+              </div>
+              <span class="text-mutedBlue text-sm">▶</span>
+            </button>
+
+            <button type="button" onclick="selectTrack(2)" class="track-btn w-full text-left p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] text-mutedBlue">TRACK 03 · 03:28</div>
+                <div class="font-serifEn italic text-base sm:text-lg font-bold text-white">How Can I Make It OK?</div>
+                <div class="text-xs text-silverMist/80">지치는 날엔 언제든 내게 기대도 돼</div>
+              </div>
+              <span class="text-mutedBlue text-sm">▶</span>
+            </button>
+
+            <button type="button" onclick="selectTrack(3)" class="track-btn w-full text-left p-3.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] text-mutedBlue">TRACK 04 · 04:06</div>
+                <div class="font-serifEn italic text-base sm:text-lg font-bold text-white">One of a Kind (To 슈의)</div>
+                <div class="text-xs text-silverMist/80">세상에 단 하나뿐인 멋진 내 친구</div>
+              </div>
+              <span class="text-mutedBlue text-sm">▶</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Liner Notes / Lyric Quote Box -->
+        <div id="track-liner-note" class="p-4 rounded-2xl bg-midnight/70 border border-champagne/20 text-xs sm:text-sm text-silverMist leading-relaxed">
+          <span class="font-serifEn italic text-champagne text-base block mb-1">“What if it's not meant to be? No — our friendship is definitely meant to be.”</span>
+          네가 어떤 취향을 가졌든, 어떤 모습으로 빛나든 난 늘 네 편이야. 오늘만큼은 세상에서 제일 멋진 주인공이 되어줘, 슈의야!
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 35MM INDIE CONCERT FILM FRAME (사진 액자)
+    ========================================================== -->
+    <section class="reveal space-y-5">
+      <div class="text-center space-y-1">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-stageRose">35mm Analog Snapshot</span>
+        <h2 class="font-serifEn text-2xl sm:text-3xl font-bold text-white">
+          Captured in Midnight Light
+        </h2>
+        <p class="text-xs sm:text-sm text-mutedBlue">
+          우리의 소중한 순간을 필름 한 컷에 담았어 🎞️
+        </p>
+      </div>
+
+      <!-- 35mm Film Strip Frame -->
+      <div class="max-w-md mx-auto bg-[#0D1226] rounded-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden">
+        <!-- Top Sprocket Holes -->
+        <div class="h-5 w-full bg-[#060913] film-holes border-b border-white/10"></div>
+
+        <div class="p-4 sm:p-5 space-y-4">
+          <!-- Photo Viewport -->
+          <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-[#161F42] via-[#1E1938] to-[#0D132B] border border-champagne/20 flex items-center justify-center group">
+            <img id="uploaded-photo" alt="슈의와 나의 추억" class="hidden w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+
+            <!-- Default Indie Concert Stage Placeholder -->
+            <div id="photo-placeholder" class="w-full h-full p-6 flex flex-col items-center justify-center text-center space-y-3">
+              <div class="w-16 h-16 rounded-full bg-stageRose/15 border border-stageRose/40 flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(224,109,151,0.3)]">
+                🎸
+              </div>
+              <div class="space-y-1">
+                <p class="font-serifEn italic text-lg text-champagne">Grace &amp; Me — Backstage</p>
+                <p class="text-xs text-silverMist/75 max-w-[240px] leading-relaxed">
+                  아래 버튼을 눌러 슈의와 함께 찍은 사진이나 추억 사진을 넣어줘!
+                </p>
+              </div>
+            </div>
+
+            <!-- Film Frame Timestamp Overlay -->
+            <div class="absolute bottom-2.5 right-3 font-mono text-[10px] text-champagne/90 bg-black/55 px-2 py-0.5 rounded backdrop-blur-sm">
+              REC · 12.13 AM
+            </div>
+          </div>
+
+          <!-- Editable Caption -->
+          <div class="flex items-end justify-between gap-2 px-1">
+            <div class="flex-1">
+              <p id="film-caption" contenteditable="true" spellcheck="false" title="클릭해서 문구를 수정할 수 있어요" class="font-serifKr text-base sm:text-lg font-bold text-white focus:outline-none focus:bg-white/10 rounded px-1 -mx-1 transition">
+                슈의 &amp; 나 — Our Forever Soundtrack 🌙
+              </p>
+              <p id="film-subcaption" contenteditable="true" spellcheck="false" class="font-serifEn italic text-xs sm:text-sm text-stageRose mt-0.5 focus:outline-none focus:bg-white/10 rounded px-1 -mx-1">
+                "You're the coolest person in the room, Grace."
+              </p>
+            </div>
+            <span class="font-mono text-[10px] text-mutedBlue shrink-0">KODAK 400</span>
+          </div>
+
+          <!-- Sender-Only Upload Controls -->
+          <div data-sender-only class="pt-3 border-t border-dashed border-white/15 flex flex-wrap items-center justify-center gap-2.5">
+            <label for="photo-upload-input" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stageRose/20 hover:bg-stageRose/35 border border-stageRose/50 text-neonPink text-xs font-semibold transition">
+              <span>📷 우리 사진 넣기 (Upload Photo)</span>
+            </label>
+            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+
+            <button id="remove-photo-btn" type="button" onclick="resetPhoto()" class="hidden px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 text-mutedBlue text-xs transition">
+              사진 지우기
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Sprocket Holes -->
+        <div class="h-5 w-full bg-[#060913] film-holes border-t border-white/10"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. MIDNIGHT BIRTHDAY CAKE & CANDLES (자정의 소원 촛불)
+    ========================================================== -->
+    <section class="reveal">
+      <div class="velvet-card rounded-3xl p-7 sm:p-10 text-center space-y-6">
+        <div class="space-y-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Midnight Wish</span>
+          <h2 class="font-serifEn text-2xl sm:text-3xl font-bold text-white">
+            Make a Wish, Grace ✨
+          </h2>
+          <p id="cake-instruction" class="text-xs sm:text-sm text-silverMist/80">
+            12시가 지났어도 소원은 유효해! 촛불을 터치하거나 아래 버튼을 눌러 불을 꺼줘 🕯️
+          </p>
+        </div>
+
+        <!-- Dark Velvet & Gold Birthday Cake -->
+        <div class="relative mx-auto w-64 h-56 flex flex-col items-center justify-end pt-10 select-none">
+          <!-- Wish Banner -->
+          <div id="wish-banner" class="opacity-0 scale-90 absolute top-0 inset-x-0 transition-all duration-700 pointer-events-none z-20">
+            <div class="inline-block px-4 py-2.5 rounded-2xl bg-gradient-to-r from-velvet via-[#2B1B3D] to-velvet border border-stageRose/60 shadow-[0_0_25px_rgba(224,109,151,0.4)]">
+              <p class="text-xs sm:text-sm font-bold text-champagne">✨ 슈의의 모든 소원이 꼭 이루어질 거야! ✨</p>
+              <p class="font-serifEn italic text-xs text-neonPink mt-0.5">Shine bright all year long, Grace</p>
+            </div>
+          </div>
+
+          <!-- Candles Row -->
+          <div class="relative z-10 flex items-end justify-center gap-6 mb-[-4px]">
+            <button type="button" onclick="blowCandle(0)" aria-label="Candle 1" class="relative w-3.5 h-12 rounded-t-md bg-gradient-to-b from-champagne to-[#B78B48] border border-white/30 shadow cursor-pointer focus:outline-none">
+              <div id="flame-0" class="candle-flame"></div>
+            </button>
+
+            <button type="button" onclick="blowCandle(1)" aria-label="Candle 2" class="relative w-4 h-14 rounded-t-md bg-gradient-to-b from-neonPink to-[#9E3B63] border border-white/30 shadow cursor-pointer focus:outline-none">
+              <div id="flame-1" class="candle-flame"></div>
+            </button>
+
+            <button type="button" onclick="blowCandle(2)" aria-label="Candle 3" class="relative w-3.5 h-12 rounded-t-md bg-gradient-to-b from-champagne to-[#B78B48] border border-white/30 shadow cursor-pointer focus:outline-none">
+              <div id="flame-2" class="candle-flame"></div>
+            </button>
+          </div>
+
+          <!-- Top Velvet Cake Tier -->
+          <div class="relative w-40 h-14 rounded-t-2xl bg-gradient-to-b from-[#251C3A] to-[#191329] border-x border-t border-stageRose/40 flex items-center justify-center overflow-hidden">
+            <div class="absolute top-0 inset-x-0 flex justify-around">
+              <span class="w-5 h-4 rounded-b-full bg-stageRose/80"></span>
+              <span class="w-6 h-6 rounded-b-full bg-stageRose/80"></span>
+              <span class="w-5 h-3.5 rounded-b-full bg-stageRose/80"></span>
+              <span class="w-6 h-5 rounded-b-full bg-stageRose/80"></span>
+              <span class="w-5 h-4 rounded-b-full bg-stageRose/80"></span>
+            </div>
+            <span class="font-serifEn italic text-sm font-bold text-champagne mt-3">Grace</span>
+          </div>
+
+          <!-- Bottom Velvet Cake Tier -->
+          <div class="relative w-52 h-16 rounded-t-xl rounded-b-lg bg-gradient-to-b from-[#171E3D] to-[#0E1329] border border-champagne/30 shadow-lg flex items-center justify-center">
+            <div class="flex items-center gap-3 text-xs text-champagne/85">
+              <span>✦</span>
+              <span>🌙</span>
+              <span>🎸</span>
+              <span>🌙</span>
+              <span>✦</span>
+            </div>
+          </div>
+
+          <!-- Cake Stand -->
+          <div class="w-60 h-2.5 rounded-full bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+        </div>
+
+        <!-- Blow All / Relight Controls -->
+        <div class="pt-1 flex justify-center gap-3">
+          <button id="blow-all-btn" type="button" onclick="blowAllCandles()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-stageRose to-[#B84A74] text-white text-xs sm:text-sm font-semibold shadow-[0_8px_25px_rgba(224,109,151,0.35)] hover:opacity-95 transition active:scale-95">
+            🕯️ 소원 빌고 촛불 끄기 (Make a Wish)
+          </button>
+          <button id="relight-btn" type="button" onclick="relightCandles()" class="hidden px-4 py-2.5 rounded-full bg-white/10 text-champagne border border-champagne/30 text-xs sm:text-sm hover:bg-white/15 transition">
+            다시 불 켜기 ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BACKSTAGE CONCERT TICKETS (우정 쿠폰 티켓)
+    ========================================================== -->
+    <section class="reveal space-y-5">
+      <div class="text-center space-y-1">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-stageRose">Admit One · Friendship Vouchers</span>
+        <h2 class="font-serifEn text-2xl sm:text-3xl font-bold text-white">
+          VIP Birthday Tickets for 슈의 🎟️
+        </h2>
+        <p class="text-xs sm:text-sm text-mutedBlue">
+          원하는 티켓을 터치해서 스탬프를 찍어봐! 언제든 사용 가능해!
+        </p>
+      </div>
+
+      <div class="space-y-3.5">
+        <!-- Ticket 1 -->
+        <div onclick="redeemTicket(this)" class="ticket-card velvet-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono text-[10px] text-stageRose">
+              <span>TICKET #01</span>
+              <span>•</span>
+              <span>MIDNIGHT SESSION</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-white">심야 드라이브 &amp; 플레이리스트 공유권 🎧</h3>
+            <p class="text-xs text-silverMist/80">Wolf Alice 노래 틀어놓고 밤새 수다 떨면서 드라이브하는 날!</p>
+          </div>
+          <div class="ticket-stamp shrink-0 px-3 py-2 rounded-xl border border-dashed border-champagne/40 font-mono text-[11px] text-champagne text-center">
+            TAP TO<br />CLAIM
+          </div>
+        </div>
+
+        <!-- Ticket 2 -->
+        <div onclick="redeemTicket(this)" class="ticket-card velvet-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono text-[10px] text-stageRose">
+              <span>TICKET #02</span>
+              <span>•</span>
+              <span>SWEET PASS</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-white">맛있는 거 &amp; 디저트 무제한 프리패스 🍰</h3>
+            <p class="text-xs text-silverMist/80">슈의가 먹고 싶은 메뉴 고르면 이유 불문 내가 쏘는 날!</p>
+          </div>
+          <div class="ticket-stamp shrink-0 px-3 py-2 rounded-xl border border-dashed border-champagne/40 font-mono text-[11px] text-champagne text-center">
+            TAP TO<br />CLAIM
+          </div>
+        </div>
+
+        <!-- Ticket 3 -->
+        <div onclick="redeemTicket(this)" class="ticket-card velvet-card rounded-2xl p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono text-[10px] text-stageRose">
+              <span>TICKET #03</span>
+              <span>•</span>
+              <span>24/7 HOTLINE</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-white">새벽에도 언제든 전화 찬스권 📞</h3>
+            <p class="text-xs text-silverMist/80">기쁜 일, 속상한 일, 잠 안 오는 새벽 언제든 연락해!</p>
+          </div>
+          <div class="ticket-stamp shrink-0 px-3 py-2 rounded-xl border border-dashed border-champagne/40 font-mono text-[11px] text-champagne text-center">
+            TAP TO<br />CLAIM
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. BACKSTAGE LETTER FOR GRACE (진심을 담은 생일 편지)
+    ========================================================== -->
+    <section class="reveal">
+      <div class="velvet-card rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+          <div>
+            <p class="font-serifEn italic text-sm text-stageRose">Backstage Liner Notes</p>
+            <h2 class="font-serifKr text-xl sm:text-2xl font-bold text-white mt-0.5">
+              사랑하는 슈의(Grace)에게 💌
+            </h2>
+          </div>
+
+          <button id="edit-letter-btn" data-sender-only type="button" onclick="toggleLetterEdit()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs text-champagne border border-champagne/30 transition">
+            ✏️ 편지 수정
+          </button>
+        </div>
+
+        <article id="letter-content" contenteditable="false" class="font-serifKr space-y-4 text-sm sm:text-[15.5px] leading-[1.95] text-slate-200 focus:outline-none rounded-xl transition">
+          <p>
+            슈의야, 생일 진심으로 축하해! <span class="font-serifEn italic text-neonPink font-bold">Happy Birthday, Grace!</span> 🎂✨
+          </p>
+
+          <p>
+            12시가 조금 지나서 전하게 됐지만, 오히려 밤이 깊어져서 그런지 너한테 해주고 싶은 말이 더 선명해지는 것 같아.
+            네가 좋아하는 <span class="font-serifEn italic text-champagne">Wolf Alice</span>의 노래들처럼,
+            자유롭고 멋지고 반짝반짝 빛나는 너의 오늘을 진심으로 축하해!
+          </p>
+
+          <p>
+            가끔 바쁘고 정신없이 하루가 지나가도, 너랑 이야기하고 함께 웃을 때마다
+            마음이 참 든든하고 즐거워져. 내 곁에 너처럼 감성적이고 따뜻한 친구가 있다는 게 나에겐 정말 큰 행운이야.
+          </p>
+
+          <p>
+            올 한 해는 슈의에게 좋은 음악, 좋은 사람들, 그리고 설레는 순간들만 가득했으면 좋겠어.
+            힘든 날이 오더라도 네 플레이리스트 속 좋아하는 곡처럼 금방 다시 빛날 거라고 믿어!
+          </p>
+
+          <p>
+            조만간 꼭 만나서 맛있는 것도 먹고 신나게 축하하자. 다시 한 번 생일 너무 축하해, 내 친구 슈의! 🌙🎸💜
+          </p>
+
+          <div class="pt-4 text-right space-y-1">
+            <p class="font-serifEn italic text-base text-stageRose">Forever cheering for you,</p>
+            <p class="font-serifKr text-base font-bold text-champagne">너를 아끼는 친구가</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="reveal text-center space-y-5 pt-2">
+      <button type="button" onclick="celebrateBurst()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-stageRose to-[#9B3B62] text-white text-sm sm:text-base font-semibold shadow-[0_12px_35px_rgba(224,109,151,0.4)] hover:scale-[1.02] active:scale-95 transition-all">
+        <span>슈의의 생일 밤 불꽃 터뜨리기</span>
+        <span>🎆✨</span>
+      </button>
+
+      <p class="font-mono text-[11px] text-mutedBlue">
+        MADE FOR GRACE · BLUE WEEKEND EDITION
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       1. TOAST NOTIFICATION (No alert() used)
+    ========================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-[-10px]');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-[-10px]');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    /* =========================================================
+       2. DREAMY INDIE-SYNTH "HAPPY BIRTHDAY" AUDIO ENGINE
+    ========================================================== */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let musicLoopTimeout = null;
+
+    // Dreamy slowed-down "Happy Birthday" notes with lush indie-synth warmth
+    const birthdayMelody = [
+      { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.30 }, { f: 293.66, d: 0.72 }, { f: 261.63, d: 0.72 }, { f: 349.23, d: 0.72 }, { f: 329.63, d: 1.2 },
+      { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.30 }, { f: 293.66, d: 0.72 }, { f: 261.63, d: 0.72 }, { f: 392.00, d: 0.72 }, { f: 349.23, d: 1.2 },
+      { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.30 }, { f: 523.25, d: 0.72 }, { f: 440.00, d: 0.72 }, { f: 349.23, d: 0.72 }, { f: 329.63, d: 0.72 }, { f: 293.66, d: 1.2 },
+      { f: 466.16, d: 0.42 }, { f: 466.16, d: 0.30 }, { f: 440.00, d: 0.72 }, { f: 349.23, d: 0.72 }, { f: 392.00, d: 0.72 }, { f: 349.23, d: 1.4 }
+    ];
+
+    function playDreamySynthNote(freq, startTime, duration) {
+      if (!audioCtx) return;
+
+      // Main warm triangle wave + subtle detuned shimmer pad
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, startTime);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 1.004, startTime); // dreamy chorus detune
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1100, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.075, startTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration + 0.65);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + duration + 0.7);
+      osc2.stop(startTime + duration + 0.7);
+    }
+
+    function scheduleMelodyLoop() {
+      if (!isPlayingMusic) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      let now = audioCtx.currentTime + 0.05;
+      let totalTime = 0;
+
+      birthdayMelody.forEach(note => {
+        playDreamySynthNote(note.f, now + totalTime, note.d);
+        totalTime += note.d + 0.08;
+      });
+
+      musicLoopTimeout = setTimeout(() => {
+        if (isPlayingMusic) scheduleMelodyLoop();
+      }, (totalTime + 1.4) * 1000);
+    }
+
+    function toggleMusic() {
+      const label = document.getElementById('music-label');
+      const miniDisc = document.getElementById('mini-disc');
+
+      if (!isPlayingMusic) {
+        isPlayingMusic = true;
+        label.textContent = 'NOW PLAYING';
+        miniDisc.classList.remove('vinyl-paused');
+        scheduleMelodyLoop();
+      } else {
+        isPlayingMusic = false;
+        clearTimeout(musicLoopTimeout);
+        label.textContent = 'PLAY B-DAY SYNTH';
+        miniDisc.classList.add('vinyl-paused');
+      }
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
+    /* =========================================================
+       3. ENTRANCE VINYL CURTAIN UNLOCK
+    ========================================================== */
+    document.getElementById('enter-btn').addEventListener('click', () => {
+      document.getElementById('start-overlay').classList.add('unlocked');
+      burstStars(55);
+      if (!isPlayingMusic) {
+        toggleMusic();
+      }
+    });
+
+    /* =========================================================
+       4. INTERACTIVE VINYL TRACKLIST
+    ========================================================== */
+    const trackNotes = [
+      '<span class="font-serifEn italic text-champagne text-base block mb-1">“What if it\'s not meant to be? No — our friendship is definitely meant to be.”</span>네가 어떤 취향을 가졌든, 어떤 모습으로 빛나든 난 늘 네 편이야. 오늘만큼은 세상에서 제일 멋진 주인공이 되어줘, 슈의야!',
+      '<span class="font-serifEn italic text-champagne text-base block mb-1">“Blue Weekend — The night is young and so are we.”</span>12시가 살짝 넘었지만 생일의 마법은 아직 진행 중! 오늘 하루 가장 행복한 기억들로 가득 채우길 바라 🌙',
+      '<span class="font-serifEn italic text-champagne text-base block mb-1">“How can I make it OK? Just call me anytime.”</span>가끔 마음이 무겁거나 지치는 날이 오면 혼자 고민하지 말고 언제든 내게 말해줘. 내가 제일 먼저 달려갈게!',
+      '<span class="font-serifEn italic text-champagne text-base block mb-1">“You\'re one of a kind, Grace.”</span>네 특유의 분위기와 감성, 따뜻한 마음씨까지 전부 너무 멋져. 태어나줘서 그리고 내 친구가 되어줘서 고마워 🎸✨'
+    ];
+
+    function selectTrack(index) {
+      const btns = document.querySelectorAll('.track-btn');
+      btns.forEach((btn, i) => {
+        const icon = btn.querySelector('span:last-child');
+        if (i === index) {
+          btn.classList.add('border-stageRose/60', 'bg-stageRose/15');
+          btn.classList.remove('border-white/10', 'bg-white/[0.03]');
+          if (icon) {
+            icon.textContent = '♫';
+            icon.classList.add('text-stageRose');
+            icon.classList.remove('text-mutedBlue');
+          }
+        } else {
+          btn.classList.remove('border-stageRose/60', 'bg-stageRose/15');
+          btn.classList.add('border-white/10', 'bg-white/[0.03]');
+          if (icon) {
+            icon.textContent = '▶';
+            icon.classList.remove('text-stageRose');
+            icon.classList.add('text-mutedBlue');
+          }
+        }
+      });
+
+      document.getElementById('track-liner-note').innerHTML = trackNotes[index];
+      burstStars(18);
+    }
+
+    /* =========================================================
+       5. PHOTO UPLOAD & FILM CAPTION HANDLER
+    ========================================================== */
+    const photoInput = document.getElementById('photo-upload-input');
+    const uploadedImg = document.getElementById('uploaded-photo');
+    const placeholder = document.getElementById('photo-placeholder');
+    const removeBtn = document.getElementById('remove-photo-btn');
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        uploadedImg.src = event.target.result;
+        uploadedImg.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+        burstStars(30);
+        showToast('🎞️ 35mm 필름에 사진이 현상되었어!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetPhoto() {
+      uploadedImg.src = '';
+      uploadedImg.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+      removeBtn.classList.add('hidden');
+      photoInput.value = '';
+    }
+
+    /* =========================================================
+       6. MIDNIGHT CAKE CANDLES
+    ========================================================== */
+    const candleStates = [true, true, true];
+
+    function blowCandle(index) {
+      if (!candleStates[index]) return;
+      candleStates[index] = false;
+      document.getElementById(`flame-${index}`).classList.add('blown-out');
+      checkAllCandlesBlown();
+    }
+
+    function blowAllCandles() {
+      [0, 1, 2].forEach((idx, i) => {
+        setTimeout(() => blowCandle(idx), i * 150);
+      });
+    }
+
+    function checkAllCandlesBlown() {
+      if (candleStates.every(s => !s)) {
+        const banner = document.getElementById('wish-banner');
+        banner.classList.remove('opacity-0', 'scale-90');
+        banner.classList.add('opacity-100', 'scale-100');
+
+        document.getElementById('cake-instruction').textContent = '소원 접수 완료! 슈의의 모든 날이 반짝이길 ✨';
+        document.getElementById('blow-all-btn').classList.add('hidden');
+        document.getElementById('relight-btn').classList.remove('hidden');
+
+        burstStars(65);
+        showToast('🎂 Happy Birthday Grace! 소원이 이루어질 거야!');
+      }
+    }
+
+    function relightCandles() {
+      [0, 1, 2].forEach(idx => {
+        candleStates[idx] = true;
+        document.getElementById(`flame-${idx}`).classList.remove('blown-out');
+      });
+      const banner = document.getElementById('wish-banner');
+      banner.classList.add('opacity-0', 'scale-90');
+      banner.classList.remove('opacity-100', 'scale-100');
+
+      document.getElementById('cake-instruction').textContent =
+        '12시가 지났어도 소원은 유효해! 촛불을 터치하거나 아래 버튼을 눌러 불을 꺼줘 🕯️';
+      document.getElementById('blow-all-btn').classList.remove('hidden');
+      document.getElementById('relight-btn').classList.add('hidden');
+    }
+
+    /* =========================================================
+       7. CONCERT TICKET VOUCHERS & LETTER EDITING
+    ========================================================== */
+    function redeemTicket(el) {
+      const isRedeemed = el.classList.toggle('redeemed');
+      const stamp = el.querySelector('.ticket-stamp');
+      if (isRedeemed) {
+        stamp.innerHTML = 'VIP<br/>ACTIVE ✓';
+        stamp.classList.add('border-stageRose', 'text-neonPink');
+        burstStars(20);
+        showToast('🎟️ 티켓이 활성화되었어! 만나는 날 꼭 쓰기!');
+      } else {
+        stamp.innerHTML = 'TAP TO<br/>CLAIM';
+        stamp.classList.remove('border-stageRose', 'text-neonPink');
+      }
+    }
+
+    let isEditingLetter = false;
+    function toggleLetterEdit() {
+      const letterEl = document.getElementById('letter-content');
+      const btn = document.getElementById('edit-letter-btn');
+      isEditingLetter = !isEditingLetter;
+
+      if (isEditingLetter) {
+        letterEl.contentEditable = 'true';
+        letterEl.classList.add('bg-white/5', 'p-3', 'ring-1', 'ring-stageRose/50');
+        letterEl.focus();
+        btn.textContent = '✅ 수정 완료';
+        showToast('편지 내용을 자유롭게 수정할 수 있어!');
+      } else {
+        letterEl.contentEditable = 'false';
+        letterEl.classList.remove('bg-white/5', 'p-3', 'ring-1', 'ring-stageRose/50');
+        btn.textContent = '✏️ 편지 수정';
+        showToast('편지 내용이 저장되었어 💌');
+      }
+    }
+
+    function celebrateBurst() {
+      burstStars(75);
+      showToast('🎆 Happy Birthday, 슈의 (Grace)!!');
+    }
+
+    /* =========================================================
+       8. CLEAN EXPORT TO index.html FOR GRACE
+    ========================================================== */
+    function exportCleanGiftHtml() {
+      const clone = document.documentElement.cloneNode(true);
+
+      // 1. Bake uploaded photo or keep placeholder
+      const currentImg = document.getElementById('uploaded-photo');
+      const clonedImg = clone.querySelector('#uploaded-photo');
+      const clonedPlaceholder = clone.querySelector('#photo-placeholder');
+
+      if (currentImg && currentImg.src && !currentImg.classList.contains('hidden')) {
+        clonedImg.setAttribute('src', currentImg.src);
+        clonedImg.classList.remove('hidden');
+        if (clonedPlaceholder) clonedPlaceholder.classList.add('hidden');
+      } else {
+        if (clonedImg) {
+          clonedImg.removeAttribute('src');
+          clonedImg.classList.add('hidden');
+        }
+        if (clonedPlaceholder) clonedPlaceholder.classList.remove('hidden');
+      }
+
+      // 2. Bake film captions & make non-editable
+      const captionEl = clone.querySelector('#film-caption');
+      const subcaptionEl = clone.querySelector('#film-subcaption');
+      if (captionEl) {
+        captionEl.innerHTML = document.getElementById('film-caption').innerHTML;
+        captionEl.setAttribute('contenteditable', 'false');
+        captionEl.removeAttribute('title');
+      }
+      if (subcaptionEl) {
+        subcaptionEl.innerHTML = document.getElementById('film-subcaption').innerHTML;
+        subcaptionEl.setAttribute('contenteditable', 'false');
+      }
+
+      // 3. Bake letter content & remove editor highlight
+      const clonedLetter = clone.querySelector('#letter-content');
+      if (clonedLetter) {
+        clonedLetter.innerHTML = document.getElementById('letter-content').innerHTML;
+        clonedLetter.setAttribute('contenteditable', 'false');
+        clonedLetter.classList.remove('bg-white/5', 'p-3', 'ring-1', 'ring-stageRose/50');
+      }
+
+      // 4. Reset start curtain so Grace sees the VIP vinyl entrance first
+      const clonedOverlay = clone.querySelector('#start-overlay');
+      if (clonedOverlay) {
+        clonedOverlay.classList.remove('unlocked', 'hidden');
+        clonedOverlay.style.display = '';
+      }
+
+      // 5. Reset floating player button state
+      const clonedMusicLabel = clone.querySelector('#music-label');
+      const clonedMiniDisc = clone.querySelector('#mini-disc');
+      if (clonedMusicLabel) clonedMusicLabel.textContent = 'PLAY B-DAY SYNTH';
+      if (clonedMiniDisc) clonedMiniDisc.classList.add('vinyl-paused');
+
+      // 6. Reset candles to lit
+      [0, 1, 2].forEach(idx => {
+        const flame = clone.querySelector(`#flame-${idx}`);
+        if (flame) flame.classList.remove('blown-out');
+      });
+      const clonedWishBanner = clone.querySelector('#wish-banner');
+      if (clonedWishBanner) {
+        clonedWishBanner.classList.add('opacity-0', 'scale-90');
+        clonedWishBanner.classList.remove('opacity-100', 'scale-100');
+      }
+      const clonedBlowBtn = clone.querySelector('#blow-all-btn');
+      const clonedRelightBtn = clone.querySelector('#relight-btn');
+      if (clonedBlowBtn) clonedBlowBtn.classList.remove('hidden');
+      if (clonedRelightBtn) clonedRelightBtn.classList.add('hidden');
+
+      // 7. Reset tickets to unclaimed
+      clone.querySelectorAll('.ticket-card').forEach(card => {
+        card.classList.remove('redeemed');
+        const stamp = card.querySelector('.ticket-stamp');
+        if (stamp) {
+          stamp.innerHTML = 'TAP TO<br />CLAIM';
+          stamp.classList.remove('border-stageRose', 'text-neonPink');
+        }
+      });
+
+      // 8. Reset toast & remove sender-only UI controls
+      const clonedToast = clone.querySelector('#toast-box');
+      if (clonedToast) {
+        clonedToast.classList.add('opacity-0', 'translate-y-[-10px]');
+        clonedToast.classList.remove('opacity-100', 'translate-y-0');
+      }
+      clone.querySelectorAll('[data-sender-only]').forEach(el => el.remove());
+
+      // 9. Download clean index.html
+      const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'index.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast('🎉 슈의에게 보낼 완성본 index.html 저장 완료!');
+    }
+
+    /* =========================================================
+       9. SCROLL REVEAL & STARDUST STAGE PARTICLES
+    ========================================================== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const canvas = document.getElementById('stage-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const starColors = [
+      'rgba(224, 109, 151, 0.75)',
+      'rgba(244, 216, 168, 0.8)',
+      'rgba(165, 180, 252, 0.65)',
+      'rgba(255, 255, 255, 0.7)'
+    ];
+
+    class StarParticle {
+      constructor(burst = false) {
+        this.reset(burst);
+      }
+      reset(burst = false) {
+        this.x = burst ? canvas.width * (0.2 + Math.random() * 0.6) : Math.random() * canvas.width;
+        this.y = burst ? canvas.height * (0.25 + Math.random() * 0.45) : Math.random() * canvas.height;
+        this.radius = burst ? 1.8 + Math.random() * 2.5 : 1 + Math.random() * 1.8;
+        this.vx = burst ? (Math.random() - 0.5) * 4.5 : (Math.random() - 0.5) * 0.25;
+        this.vy = burst ? (Math.random() - 0.65) * 4.5 : -0.15 - Math.random() * 0.3;
+        this.color = starColors[Math.floor(Math.random() * starColors.length)];
+        this.isBurst = burst;
+        this.life = burst ? 95 : Infinity;
+        this.twinkle = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.twinkle += 0.05;
+
+        if (this.isBurst) {
+          this.vy += 0.04;
+          this.life--;
+        } else {
+          if (this.y < -10) this.y = canvas.height + 10;
+          if (this.x < -10) this.x = canvas.width + 10;
+          if (this.x > canvas.width + 10) this.x = -10;
+        }
+      }
+      draw() {
+        ctx.save();
+        const alpha = this.isBurst
+          ? Math.max(0, this.life / 95)
+          : 0.35 + 0.55 * Math.abs(Math.sin(this.twinkle));
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 36; i++) {
+      stars.push(new StarParticle(false));
+    }
+
+    function burstStars(count = 40) {
+      for (let i = 0; i < count; i++) {
+        stars.push(new StarParticle(true));
+      }
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars = stars.filter(s => !s.isBurst || s.life > 0);
+      stars.forEach(s => {
+        s.update();
+        s.draw();
+      });
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('load', animateStars);
+  </script>
+</body>
+</html>
